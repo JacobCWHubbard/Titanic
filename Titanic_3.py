@@ -139,11 +139,11 @@ def sigmoid_prime(z):
 ### Main code
 
 train_data = pd.read_csv(
-    r"C:\Users\jacob\Coding\Projects\Kaggle\titanic_data\train.csv", index_col=0
+    r"C:\Users\jacob\Coding\Projects\Titanic\titanic_data\train.csv", index_col=0
 )
 pd.set_option("display.max_columns", None)
 test_data = pd.read_csv(
-    r"C:\Users\jacob\Coding\Projects\Kaggle\titanic_data\test.csv", index_col=0
+    r"C:\Users\jacob\Coding\Projects\Titanic\titanic_data\test.csv", index_col=0
 )
 
 
@@ -234,8 +234,8 @@ test_predictions = [1 if p > 0.5 else 0 for p in test_probs]
 
 """Finally create a csv file with our results"""
 original_test = pd.read_csv(
-    r"C:\Users\jacob\Coding\Projects\Kaggle\titanic_data\test.csv", index_col=0
+    r"C:\Users\jacob\Coding\Projects\Titanic\titanic_data\test.csv", index_col=0
 )
 passenger_ids = original_test.index.values
 submission = pd.DataFrame({"PassengerId": passenger_ids, "Survived": test_predictions})
-submission.to_csv(r"C:/Users/jacob/Coding/Projects/Kaggle/submission.csv", index=False)
+submission.to_csv(r"C:/Users/jacob/Coding/Projects/Titanic/submission.csv", index=False)
